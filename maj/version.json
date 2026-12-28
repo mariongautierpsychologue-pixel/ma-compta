@@ -1,5 +1,5 @@
 {
- "version": "1.2.0",
- "sha256": "251f47ce92146ec9cb1d65cd0bad4d93f13817df45e657265414a3d7e505df84",
- "notes": "Première version avec mise à jour automatique."
+ "version": "1.3.0",
+ "sha256": "f8b78396365baec9937e4c98cbaffc855d46b49a39e4377cca7dc63130b3a0f3",
+ "notes": "Ajoutez un commentaire à vos recettes et à vos dépenses."
 }
