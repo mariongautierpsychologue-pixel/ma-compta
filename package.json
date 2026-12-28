@@ -1,0 +1,1 @@
+{"name":"ma-compta","productName":"Ma compta","version":"1.2.0","private":true,"main":"amorce.js","description":"Comptabilité personnelle, chiffrée sur le Mac et synchronisée avec Supabase","scripts":{"start":"electron .","test":"node --test test/*.test.js"},"devDependencies":{"@electron/packager":"^20.3.1","electron":"^45.8.2"}}

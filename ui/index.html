@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:"><title>Ma compta</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Ma compta</h1><button id="sync" type="button" role="status">Enregistré sur ce Mac</button><nav aria-label="Vues"><a href="#mois">Mois</a><a href="#annee">Année</a><a href="#reglages">Réglages</a></nav></header>
+<main><div id="maj" class="note" role="status" hidden><span id="majtxt"></span><button id="majbtn" class="main" type="button">Mettre à jour</button></div><p id="stale" class="note" hidden></p><div id="app"><p>Chargement de vos données…</p></div></main>
+<dialog id="dlg" aria-labelledby="dt"><form id="df" novalidate></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="xlsx.full.min.js"></script><script src="pont.js"></script><script src="app.js"></script></body></html>

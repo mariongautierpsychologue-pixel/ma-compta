@@ -1,0 +1,23 @@
+// Parcours complet dans la vraie application : node test/ecran.js (Linux : xvfb-run -a node test/ecran.js)
+const { _electron } = require('playwright'), faux = require('./faux-supabase'), fs = require('node:fs'), os = require('node:os'), path = require('node:path'), assert = require('node:assert')
+;(async () => {
+  const s = await faux({ confirmer: true }), d = fs.mkdtempSync(path.join(os.tmpdir(), 'compta-e-')), docs = path.join(d, 'docs'); fs.mkdirSync(docs)
+  const lancer = async () => { const a = await _electron.launch({ executablePath: require('electron'), args: [...(process.platform === 'linux' ? ['--no-sandbox'] : []), path.join(__dirname, '..')], env: { ...process.env, COMPTA_DOSSIER: d } }); await a.evaluate(({ app }, x) => app.setPath('documents', x), docs); const p = await a.firstWindow(); p.setDefaultTimeout(8000); p.on('pageerror', e => { console.error('ERREUR PAGE', e.message); process.exitCode = 1 }); p.on('console', m => m.type() === 'error' && console.error('CONSOLE', m.text())); return [a, p] }
+  const photo = async (p, n) => process.env.PHOTOS && p.screenshot({ path: path.join(process.env.PHOTOS, n + '.png') })
+  const mdp = 'une longue phrase secrète', email = 'test@exemple.fr'
+  let [a, p] = await lancer()
+  await p.fill('#url', s.url); await p.fill('#cle', 'sb_secret_x'); await p.fill('#email', email); await p.fill('#mdp1', mdp); await p.fill('#mdp2', mdp); await photo(p, 'acces')
+  await p.click('#go'); await p.waitForFunction(() => document.querySelector('#creer .err').textContent.includes('secrète'))
+  await p.fill('#cle', 'sb_publishable_x'); await p.click('#go'); await p.waitForSelector('#info:visible'); s.confirmes.add(email); await p.click('#go')
+  await p.waitForSelector('#imp'); const f = path.join(d, 'import.json')
+  fs.writeFileSync(f, process.env.IMPORT ? fs.readFileSync(process.env.IMPORT) : JSON.stringify({ format: 'ma-compta', documents: { 'settings/main': { start: '2026-09', opening: 0, rates: [{ from: '2026-09', rate: 25 }], fixed: [] }, 'receipts/a': { date: '2026-12-03', m: '2026-12', gross: 10000, net: 9900, mode: 'tap' } } }))
+  await a.evaluate(({ dialog }, f) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [f] }); dialog.showMessageBox = async () => ({ response: 0 }) }, f)
+  await p.click('#imp'); await p.waitForSelector('.led'); await p.selectOption('#sel', '2026-12'); await photo(p, 'mois'); console.log((await p.innerText('.led .end')).replace(/\s+/g, ' ')); await p.click('a[href="#annee"]'); await photo(p, 'annee'); await p.emulateMedia({ colorScheme: 'dark' }); await p.click('a[href="#mois"]'); await photo(p, 'sombre'); await p.emulateMedia({ colorScheme: 'light' })
+  await p.click('#b-rec-'); await p.fill('#f-date', '2026-12-28'); await p.fill('#f-gross', '70'); await p.selectOption('#f-mode', 'especes'); await photo(p, 'saisie'); await p.click('#df .main'); await p.waitForSelector('#dlg', { state: 'hidden' })
+  await p.click('a[href="#reglages"]'); await p.check('#excel'); await p.waitForFunction(() => document.querySelector('#sync').textContent.startsWith('Synchronisé')); await photo(p, 'reglages')
+  for (let i = 0; i < 40 && !fs.existsSync(docs + '/Ma compta/Ma compta.xlsx'); i++) await new Promise(r => setTimeout(r, 100))
+  assert(fs.statSync(docs + '/Ma compta/Ma compta.xlsx').size > 5000); assert(!s.vus.join().includes('70') || !s.vus.join().includes('especes'))
+  await p.click('#verrou'); await p.waitForSelector('#mdp:visible'); await p.fill('#mdp', 'faux'); await p.click('#ouvrir .main'); await p.waitForFunction(() => document.querySelector('#ouvrir .err').textContent); console.log(await p.innerText('#ouvrir .err')); await photo(p, 'verrou')
+  s.panne = true; await a.close(); [a, p] = await lancer(); await p.fill('#mdp', mdp); await p.click('#ouvrir .main'); await p.waitForSelector('.led'); await p.waitForFunction(() => document.querySelector('#sync').textContent.startsWith('Hors ligne'))
+  await p.selectOption('#sel', '2026-12'); console.log((await p.innerText('.led .end')).replace(/\s+/g, ' ')); await a.close(); s.fermer(); console.log('parcours ok')
+})().catch(e => { console.error(e); process.exit(1) })

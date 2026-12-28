@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:"><title>Ma compta</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<main class="acces"><h1>Ma compta</h1>
+<form id="ouvrir" hidden><p class="mut" id="qui"></p><label for="mdp">Mot de passe<input id="mdp" type="password" autocomplete="current-password"></label><p class="err" role="alert"></p><div class="act"><button class="main">Ouvrir</button></div></form>
+<form id="creer" hidden novalidate><div class="seg"><button type="button" id="neuf" aria-pressed="true">Première utilisation</button><button type="button" id="deja" aria-pressed="false">J’ai déjà un coffre</button></div>
+<section class="pan"><h2>Votre projet Supabase</h2><div id="aide"><ol style="margin-top:14px"><li>Créez un compte et un projet gratuit sur <a href="https://supabase.com/dashboard" target="_blank">supabase.com</a>, dans une région de l’Union européenne.</li><li><button type="button" id="sql" class="txt" style="min-height:0;padding:0">Copiez le script</button>, collez-le dans « SQL Editor », puis cliquez sur « Run ».</li><li>Recopiez ici l’adresse et la clé publique du projet, visibles avec le bouton « Connect » ou dans « Settings », « API Keys ».</li></ol></div>
+<label for="url">Adresse du projet<input id="url" placeholder="https://abcd.supabase.co" autocomplete="off" spellcheck="false"></label>
+<label for="cle">Clé publique<input id="cle" placeholder="sb_publishable_…" autocomplete="off" spellcheck="false"><small>Jamais la clé secrète.</small></label></section>
+<section class="pan" style="margin-top:20px"><h2>Votre accès</h2><label for="email">Email<input id="email" type="email" autocomplete="username"><small id="mailaide">Le même que pour votre compte Supabase, pour recevoir le mail de confirmation.</small></label>
+<label for="mdp1">Mot de passe<input id="mdp1" type="password" autocomplete="new-password"><small id="mdpaide">12 caractères au moins, différent de celui de Supabase. Il chiffre vos données : personne ne peut le réinitialiser. Notez-le en lieu sûr.</small></label>
+<label for="mdp2" id="lmdp2">Mot de passe, une deuxième fois<input id="mdp2" type="password" autocomplete="new-password"></label>
+<p class="err" role="alert"></p><p class="note" id="info" role="status" hidden></p><div class="act"><button class="main" id="go">Créer mon coffre</button></div></section></form></main>
+<script src="acces.js"></script></body></html>
